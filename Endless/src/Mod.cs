@@ -32,7 +32,7 @@ namespace Endless
 		{
 			Log = ctx.Log;
 
-			Enabled = ctx.Config.Bind("General", "Enabled", true,
+			Enabled = ctx.Config.Bind("General", "Enabled", false,
 				"New runs are endless. The CLASSIC / ENDLESS switch on the New Run screen sets this. A run already going keeps the mode it started with.");
 			StartingMoney = ctx.Config.Bind("General", "StartingMoney", 40,
 				"Money an endless run starts with. A loadout that gives more keeps its own amount.");
@@ -68,6 +68,20 @@ namespace Endless
 				"Moves the loop box right (or left, if negative) from its mirrored spot opposite the objective box.");
 			OffsetY = ctx.Config.Bind("Display", "OffsetY", 0f,
 				"Moves the loop box down (or up, if negative) from its mirrored spot opposite the objective box.");
+
+			// Up to 1.5.2 new runs were endless by default, and BepInEx keeps that old "true" in existing .cfg files.
+			// Put the switch back to CLASSIC once; runs already started as endless are marked in the save and stay endless.
+			ConfigEntry<int> settingsVersion = ctx.Config.Bind("Internal", "SettingsVersion", 0,
+				"Used by the mod to update old settings. Leave it alone.");
+			if (settingsVersion.Value < 2)
+			{
+				if (Enabled.Value)
+				{
+					Enabled.Value = false;
+					Log.LogInfo("New runs are classic by default now: the New Run switch was put back to CLASSIC once.");
+				}
+				settingsVersion.Value = 2;
+			}
 
 			ctx.PatchAll();
 			ctx.OnSceneLoaded(_ => Overlay.Ensure());

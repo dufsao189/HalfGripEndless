@@ -21,7 +21,7 @@ HARDCORE works with Endless too. On top of the game's own hardcore rules, each l
 
 | Key | Default | |
 |---|---|---|
-| General.Enabled | true | New runs are endless. The New Run switch sets this. A run in progress keeps the mode it started with. |
+| General.Enabled | false | New runs are endless. The New Run switch sets this. A run in progress keeps the mode it started with, and a run saved before the mod was installed stays classic. |
 | General.StartingMoney | 40 | Money an endless run starts with (a richer loadout keeps its own) |
 | Difficulty.LoopUpgradeMin / Max | 2 / 5 | Extra enemy stat points per new loop |
 | Difficulty.EnemyHealthPerLoop | 0.15 | +15% enemy health per loop after the first |

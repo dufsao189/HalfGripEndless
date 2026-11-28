@@ -32,8 +32,9 @@ namespace Endless
 				{
 					return false;
 				}
-				// A run saved before the mod was installed follows the setting.
-				return SaveData.HasKey(KEY_ON) ? SaveData.GetInt(KEY_ON) != 0 : Mod.Enabled.Value;
+				// Only a run started as endless is endless. A run saved before the mod was installed
+				// (or by an older version that had no marker) stays a classic run.
+				return SaveData.GetInt(KEY_ON) != 0;
 			}
 		}
 
