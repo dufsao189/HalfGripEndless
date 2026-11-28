@@ -10,7 +10,7 @@ HARDCORE works with Endless too. On top of the game's own hardcore rules, each l
 
 ## Each new loop
 
-- The new map starts at column 1. Its free warm-up race is skipped.
+- The new map starts at its first race, like a new run.
 - Enemy drivers keep the levels they have earned, plus 2–5 extra stat points each. They top out at 44 points ("FULLY KITTED").
 - Past loop 1, enemies get +15% health per loop and you take +15% damage per loop. This covers crashes, explosions and enemy guns, not damage your own items do to you.
 - The run map shows a copy of the objective box at the same height as the real one, just left of the START panel. It takes turns showing the loop and the race you're on, then the current modifiers and your best loop. Every race from loop 2 on calls out the loop number.

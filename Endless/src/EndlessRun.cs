@@ -96,12 +96,10 @@ namespace Endless
 			int cleared = old.nodes.FindAll(n => n.state == NodeState.Cleared).Count;
 
 			RunMap map = RunMap.Generate(config);
+			// The new map starts like a fresh run: standing on its first race, which is selected and still to drive.
+			// Clearing it levels the drivers through the game's own Advance, and RestoreEnemies counts it after a reload.
+			// (Up to 1.5.3 this race was skipped; maps saved that way have it cleared and still restore correctly.)
 			int start = map.columns[0][0];
-			// Skip the new map's warm-up race (no objective): the run goes straight on to column 1,
-			// as if the first race had just been cleared. That counts as one more column cleared,
-			// so the drivers level for it now, exactly as RestoreEnemies will count it after a reload.
-			map.nodes[start].state = NodeState.Cleared;
-			UpgradeForColumn(config);
 
 			int loop = Loop + 1;
 			UpgradeForLoop();
