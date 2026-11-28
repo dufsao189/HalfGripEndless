@@ -44,7 +44,7 @@ Everything is plain C# in [`Endless/src`](Endless/src), compiled by HalfGripTool
 
 The icon is drawn by [`art/make_icon.py`](art/make_icon.py) (needs Pillow).
 
-To compile-check changes without starting the game: `dotnet build tools/Check.csproj` (see the comment at its top). Notes for contributors, including people working with Claude Code, are in [CLAUDE.md](CLAUDE.md).
+To compile-check changes without starting the game: `dotnet build tools/Check.csproj` (see the comment at its top). Notes for contributors are in [docs/NOTES.md](docs/NOTES.md) (short version for Claude Code: [CLAUDE.md](CLAUDE.md)).
 
 ## License
 
