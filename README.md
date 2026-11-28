@@ -22,9 +22,9 @@ You need [BepInEx 5](https://github.com/BepInEx/BepInEx) and [HalfGripTools](htt
 https://github.com/dufsao189/HalfGripEndless
 ```
 
-**By hand (Windows or Linux):** download this repository (**Code → Download ZIP**) and copy the `Endless` folder into `BepInEx/HalfGripMods/` in the game folder. You should end up with `BepInEx/HalfGripMods/Endless/mod.json`. HalfGripTools compiles the mod the next time the game starts; there is no DLL to download.
+**By hand (Windows or Linux):** download the latest `Endless-<version>.zip` from the **[Releases page](https://github.com/dufsao189/HalfGripEndless/releases/latest)** and unzip it into `BepInEx/HalfGripMods/` in the game folder. You should end up with `BepInEx/HalfGripMods/Endless/mod.json`. HalfGripTools compiles the mod the next time the game starts; there is no DLL to download.
 
-To update, replace the `Endless` folder. To remove it, delete the folder, or switch it off in the game's mod manager.
+To update, download the newest zip from the [Releases page](https://github.com/dufsao189/HalfGripEndless/releases/latest) and replace the `Endless` folder with the one inside it. To remove it, delete the folder, or switch it off in the game's mod manager.
 
 ## Good to know
 
