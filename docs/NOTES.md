@@ -48,5 +48,5 @@ Plain, commented C#, in the same style as the official HalfGripMods. Players rea
 
 1. Bump `version` in `Endless/mod.json`. Update `Endless/README.md` if settings changed.
 2. Compile check, then test in the game.
-3. Commit and push to `main`. Players who added the repo with the HalfGripMods installer's **+ ADD** update from `main`.
-4. Zip the `Endless/` folder as `Endless-<version>.zip` (the folder at the zip's top level) and run `gh release create v<version> Endless-<version>.zip --title "Endless <version>" --notes "..."`. Manual installs are pointed at the Releases page.
+3. Commit and push to `main`. Pushing alone ships nothing: the HalfGripMods installer (**+ ADD**) downloads the tag of the repo's *latest release*, so step 4 is what reaches players.
+4. Zip the `Endless/` folder as `Endless-<version>.zip` (the folder at the zip's top level) and run `gh release create v<version> Endless-<version>.zip --title "Endless <version>" --notes "..."`, and make sure it is marked Latest (no `--prerelease`). Manual installs are pointed at the Releases page.
