@@ -84,10 +84,10 @@ namespace Endless
 			if (Mod.Enabled.Value)
 			{
 				// The loadout's money is already in the wallet; the ledger began from it, so begin it again.
-				// Hardcore keeps the loadout's own money unless Hardcore.StartingMoney says otherwise.
-				int start = (Hardcore ? Mod.HardcoreStartingMoney : Mod.StartingMoney).Value;
-				float money = Mathf.Max(ShopManager.totalMoney, start);
-				if (money != ShopManager.totalMoney)
+				// A flat bonus on top of the path's own money, so the paths keep their differences. Hardcore: none by default.
+				int bonus = Mathf.Max(0, (Hardcore ? Mod.HardcoreStartingBonus : Mod.StartingBonus).Value);
+				float money = ShopManager.totalMoney + bonus;
+				if (bonus > 0)
 				{
 					ShopManager.totalMoney = money;
 					MoneyLedger.Begin(money);

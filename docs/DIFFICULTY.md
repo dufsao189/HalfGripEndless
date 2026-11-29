@@ -1,6 +1,6 @@
 # How Endless scales difficulty
 
-Since 1.6.0. Code: `Endless/src/EndlessRun.cs` (`Bonus`, `PointsAfter`, `RestoreLevels`) and `Endless/src/Patches.cs` (where the numbers are applied).
+Since 1.6.0 (starting money: 1.6.1). Code: `Endless/src/EndlessRun.cs` (`Bonus`, `PointsAfter`, `RestoreLevels`) and `Endless/src/Patches.cs` (where the numbers are applied).
 
 Loop 1 is the game's own map and plays exactly like a classic run. From loop 2 on, enemies get tougher in three layers.
 
@@ -47,18 +47,30 @@ bonus(loop) = EarlyStep × min(loop − 1, EarlyLoops) + LateStep × max(0, loop
 
 The bonus keeps growing for as long as the run lasts, so a run always ends eventually.
 
+## Starting money
+
+Each starting path has its own money, set by the game: Rookie $25, Nitro Head $10 (starts with NO2, −20% max HP), Gunslinger $0 (starts with the Slug Shotgun). Endless adds a flat bonus so the paths keep their trade-offs:
+
+| Path | Classic | Endless (+$15) | Endless + Hardcore (+$0) |
+|---|---|---|---|
+| Rookie | $25 | $40 | $25 |
+| Nitro Head | $10 | $25 | $10 |
+| Gunslinger | $0 | $15 | $0 |
+
+Settings: `General.StartingBonus` (15), `Hardcore.StartingBonus` (0). 1.6.0 used a $40 minimum for normal endless runs instead (`General.StartingMoney`, ignored since 1.6.1).
+
 ## After a reload
 
 The game re-levels drivers only from the races cleared on the current map. `EndlessRun.RestoreLevels` replays the rest: the clears on earlier maps (`endless.carried` in the save) and every 5-loop point grant so far. Quitting and continuing doesn't make a run easier. The health and damage bonus is worked out from the loop number, so it needs no replay.
 
 ## Changes from 1.5.x
 
-| | 1.5.x | 1.6.0 |
+| | 1.5.x | 1.6.1 |
 |---|---|---|
 | Extra driver points | every loop | after loop 5, 10, 15, … |
 | Health / damage per loop | +15% every loop (Hardcore +20%) | +5% for 3 loops, then +10% (Hardcore +7.5%, then +15%) |
 | Loop 5 | +60% | +25% |
 | Loop 10 | +135% | +75% |
-| Hardcore starting money | $40 boost | the loadout's own (`Hardcore.StartingMoney`, 0) |
+| Starting money | at least $40 (hardcore too) | the path's own + $15 (`General.StartingBonus`); hardcore + $0 (`Hardcore.StartingBonus`) |
 
 The old settings `EnemyHealthPerLoop` and `DamageTakenPerLoop` no longer do anything. They may stay in an existing `.cfg` file, but the mod ignores them. A run already in progress uses the new curve from the next time the game starts. On that reload its drivers are re-levelled with the new 5-loop timing, so a run on loop 2 or later loses the loop points it already had and gets a little easier.

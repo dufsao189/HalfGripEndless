@@ -4,9 +4,9 @@ Beat the finale and the run keeps going. A fresh map is dealt and you carry on w
 
 ## Starting an endless run
 
-On the New Run screen there's a **CLASSIC / ENDLESS** switch under the game's NORMAL / HARDCORE one. The game remembers your choice. Endless runs start with **$40**, or with the loadout's own money if that's higher. Hardcore endless runs get no boost: they start with the loadout's normal money.
+On the New Run screen there's a **CLASSIC / ENDLESS** switch under the game's NORMAL / HARDCORE one. The game remembers your choice. Endless runs start with **$15 on top of the path's own money**: Rookie $40, Nitro Head $25, Gunslinger $15. Hardcore endless runs get no bonus: Rookie $25, Nitro Head $10, Gunslinger $0, as in the normal game.
 
-HARDCORE works with Endless too. On top of the game's own hardcore rules, there's no starting-money boost and the loop bonuses for enemies are 1.5× as big (see the Hardcore settings below).
+HARDCORE works with Endless too. On top of the game's own hardcore rules, there's no starting-money bonus and the loop bonuses for enemies are 1.5× as big (see the Hardcore settings below).
 
 ## Each new loop
 
@@ -23,13 +23,13 @@ HARDCORE works with Endless too. On top of the game's own hardcore rules, there'
 | Key | Default | |
 |---|---|---|
 | General.Enabled | false | New runs are endless. The New Run switch sets this. A run in progress keeps the mode it started with, and a run saved before the mod was installed stays classic. |
-| General.StartingMoney | 40 | Money an endless run starts with (a richer loadout keeps its own) |
+| General.StartingBonus | 15 | Money added to the path's own starting money |
 | Difficulty.UpgradeEveryLoops | 5 | Enemy drivers get extra stat points after every this many loops |
 | Difficulty.LoopUpgradeMin / Max | 2 / 5 | How many extra stat points each driver gets then |
 | Difficulty.EarlyLoops | 3 | How many loops after loop 1 use the early step |
 | Difficulty.EarlyStep | 0.05 | Enemy health and damage taken added per early loop (+5%) |
 | Difficulty.LateStep | 0.10 | Added per loop after that (+10%) |
-| Hardcore.StartingMoney | 0 | Money a hardcore endless run starts with (0 = the loadout's own) |
+| Hardcore.StartingBonus | 0 | The same, hardcore (0 = the path's own money) |
 | Hardcore.LoopUpgradeMin / Max | 3 / 7 | Extra stat points every 5 loops, hardcore |
 | Hardcore.EarlyStep | 0.075 | Early step, hardcore (+7.5%) |
 | Hardcore.LateStep | 0.15 | Late step, hardcore (+15%) |

@@ -5,7 +5,7 @@
 A mod for **Half Grip Demo**. Beat the finale and the run keeps going: a new map is dealt and you carry on with the same car, items, money and lives. Each loop the drivers get tougher. The run ends only when your last life is gone.
 
 - **CLASSIC / ENDLESS switch** on the New Run screen, under the game's NORMAL / HARDCORE switch.
-- **$40 starting money** for endless runs (a loadout that gives more keeps its own).
+- **+$15 starting money** on top of each path's own: Rookie $40, Nitro Head $25, Gunslinger $15.
 - **A gentle climb:** loop 1 plays like the normal game. After that, enemy health and the damage you take (crashes, explosions, enemy guns) go up +5% a loop for three loops, then +10% a loop: +25% on loop 5, +75% on loop 10. Every 5 loops the enemy drivers also get extra stat points.
 - **Endless + Hardcore:** the game's hardcore rules and its normal starting money, plus 1.5× the loop bonuses (+7.5% steps, then +15%, and more stat points).
 - **Loop box on the map** next to the START panel, in the game's own art: the loop, the race you're on, the current modifiers and your best loop.

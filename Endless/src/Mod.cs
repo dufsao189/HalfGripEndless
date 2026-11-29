@@ -20,8 +20,8 @@ namespace Endless
 		internal static ConfigEntry<float> LateStep;
 		internal static ConfigEntry<int> LivesPerLoop;
 		internal static ConfigEntry<int> MoneyPerLoop;
-		internal static ConfigEntry<int> StartingMoney;
-		internal static ConfigEntry<int> HardcoreStartingMoney;
+		internal static ConfigEntry<int> StartingBonus;
+		internal static ConfigEntry<int> HardcoreStartingBonus;
 		internal static ConfigEntry<int> HardcoreLoopUpgradeMin;
 		internal static ConfigEntry<int> HardcoreLoopUpgradeMax;
 		internal static ConfigEntry<float> HardcoreEarlyStep;
@@ -37,8 +37,8 @@ namespace Endless
 
 			Enabled = ctx.Config.Bind("General", "Enabled", false,
 				"New runs are endless. The CLASSIC / ENDLESS switch on the New Run screen sets this. A run already going keeps the mode it started with.");
-			StartingMoney = ctx.Config.Bind("General", "StartingMoney", 40,
-				"Money an endless run starts with. A loadout that gives more keeps its own amount. Hardcore runs use Hardcore.StartingMoney instead.");
+			StartingBonus = ctx.Config.Bind("General", "StartingBonus", 15,
+				"Money added to the starting path's own money when an endless run starts: Rookie $25 -> $40, Nitro Head $10 -> $25, Gunslinger $0 -> $15. Hardcore runs use Hardcore.StartingBonus instead.");
 
 			LoopUpgradeMin = ctx.Config.Bind("Difficulty", "LoopUpgradeMin", 2,
 				"Fewest extra stat points every enemy driver gets every UpgradeEveryLoops loops (on top of the game's own levelling).");
@@ -57,8 +57,8 @@ namespace Endless
 				"As Difficulty.LoopUpgradeMin, for an endless run with HARDCORE on.");
 			HardcoreLoopUpgradeMax = ctx.Config.Bind("Hardcore", "LoopUpgradeMax", 7,
 				"As Difficulty.LoopUpgradeMax, for an endless run with HARDCORE on.");
-			HardcoreStartingMoney = ctx.Config.Bind("Hardcore", "StartingMoney", 0,
-				"Money a HARDCORE endless run starts with. 0 = the loadout's own starting money, as in a normal hardcore run.");
+			HardcoreStartingBonus = ctx.Config.Bind("Hardcore", "StartingBonus", 0,
+				"As General.StartingBonus, for an endless run with HARDCORE on. 0 = the path's own money, as in a normal hardcore run.");
 			HardcoreEarlyStep = ctx.Config.Bind("Hardcore", "EarlyStep", 0.075f,
 				"As Difficulty.EarlyStep, for an endless run with HARDCORE on. 0.075 = +7.5% per early loop.");
 			HardcoreLateStep = ctx.Config.Bind("Hardcore", "LateStep", 0.15f,
