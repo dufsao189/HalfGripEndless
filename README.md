@@ -7,7 +7,7 @@ A mod for **Half Grip Demo**. Beat the finale and the run keeps going: a new map
 - **CLASSIC / ENDLESS switch** on the New Run screen, under the game's NORMAL / HARDCORE switch.
 - **$40 starting money** for endless runs (a loadout that gives more keeps its own).
 - **A gentle climb:** loop 1 plays like the normal game. After that, enemy health and the damage you take (crashes, explosions, enemy guns) go up +5% a loop for three loops, then +10% a loop: +25% on loop 5, +75% on loop 10. Every 5 loops the enemy drivers also get extra stat points.
-- **Endless + Hardcore:** the game's hardcore rules, plus 1.5× the loop bonuses (+7.5% steps, then +15%, and more stat points).
+- **Endless + Hardcore:** the game's hardcore rules and its normal starting money, plus 1.5× the loop bonuses (+7.5% steps, then +15%, and more stat points).
 - **Loop box on the map** next to the START panel, in the game's own art: the loop, the race you're on, the current modifiers and your best loop.
 
 Made for game version 0.419 with HalfGripTools 1.0.6. All the numbers can be changed. See [Endless/README.md](Endless/README.md) for the settings, and [docs/DIFFICULTY.md](docs/DIFFICULTY.md) for exactly how the difficulty scales.

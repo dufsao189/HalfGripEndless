@@ -84,7 +84,9 @@ namespace Endless
 			if (Mod.Enabled.Value)
 			{
 				// The loadout's money is already in the wallet; the ledger began from it, so begin it again.
-				float money = Mathf.Max(ShopManager.totalMoney, Mod.StartingMoney.Value);
+				// Hardcore keeps the loadout's own money unless Hardcore.StartingMoney says otherwise.
+				int start = (Hardcore ? Mod.HardcoreStartingMoney : Mod.StartingMoney).Value;
+				float money = Mathf.Max(ShopManager.totalMoney, start);
 				if (money != ShopManager.totalMoney)
 				{
 					ShopManager.totalMoney = money;

@@ -4,9 +4,9 @@ Beat the finale and the run keeps going. A fresh map is dealt and you carry on w
 
 ## Starting an endless run
 
-On the New Run screen there's a **CLASSIC / ENDLESS** switch under the game's NORMAL / HARDCORE one. The game remembers your choice. Endless runs start with **$40**, or with the loadout's own money if that's higher.
+On the New Run screen there's a **CLASSIC / ENDLESS** switch under the game's NORMAL / HARDCORE one. The game remembers your choice. Endless runs start with **$40**, or with the loadout's own money if that's higher. Hardcore endless runs get no boost: they start with the loadout's normal money.
 
-HARDCORE works with Endless too. On top of the game's own hardcore rules, the loop bonuses for enemies are 1.5× as big (see the Hardcore settings below).
+HARDCORE works with Endless too. On top of the game's own hardcore rules, there's no starting-money boost and the loop bonuses for enemies are 1.5× as big (see the Hardcore settings below).
 
 ## Each new loop
 
@@ -29,6 +29,7 @@ HARDCORE works with Endless too. On top of the game's own hardcore rules, the lo
 | Difficulty.EarlyLoops | 3 | How many loops after loop 1 use the early step |
 | Difficulty.EarlyStep | 0.05 | Enemy health and damage taken added per early loop (+5%) |
 | Difficulty.LateStep | 0.10 | Added per loop after that (+10%) |
+| Hardcore.StartingMoney | 0 | Money a hardcore endless run starts with (0 = the loadout's own) |
 | Hardcore.LoopUpgradeMin / Max | 3 / 7 | Extra stat points every 5 loops, hardcore |
 | Hardcore.EarlyStep | 0.075 | Early step, hardcore (+7.5%) |
 | Hardcore.LateStep | 0.15 | Late step, hardcore (+15%) |
