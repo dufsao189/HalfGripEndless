@@ -21,7 +21,7 @@ The long version of [CLAUDE.md](../CLAUDE.md): layout, testing, game internals, 
 
 - **Compile check:** `dotnet build tools/Check.csproj`. Add `-p:GameDir=...` if the game isn't at the Linux Steam default. Needs the .NET SDK and BepInEx + HalfGripTools 1.0.6 in the game. It should build with no warnings.
 - **Install locally:** copy `Endless/` over `<game>/BepInEx/HalfGripMods/Endless/`, start the game, read `<game>/BepInEx/LogOutput.log`. Lines from the mod are tagged `[Info   :   Endless]`.
-- **Quick test of the loop:** enable cheats (open Settings, type `pirgflah`, Cheats tab, turn cheats on), press backtick for the console, then `stage 7` and `winnode`. `stage` starts a *new* run, so it replaces the saved one.
+- **Quick test of the loop:** enable cheats (open Settings, type `pirgflah`, Cheats tab, turn cheats on), press backtick for the console, then Shift+Y (`winnode`) on each node up to and including the finale. Don't use `stage N`: it starts a *new* run on the Default loadout (no items) and replaces the saved one.
 - There are no automated tests. Behaviour is checked in the game and in the log.
 
 ## Reading the game's code

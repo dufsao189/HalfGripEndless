@@ -47,13 +47,34 @@ namespace Endless
 		/// <summary>The game's HARDCORE is on for this run (set from the New Run screen when the run starts).</summary>
 		public static bool Hardcore => RunDifficulty.Hardcore;
 
-		private static float HealthPerLoop => Hardcore ? Mod.HardcoreEnemyHealthPerLoop.Value : Mod.EnemyHealthPerLoop.Value;
+		/// <summary>
+		/// How much tougher this loop is than loop 1, as a fraction (0.25 = +25%). Loop 1 is the game's own map, never changed.
+		/// The first EarlyLoops loops after it each add EarlyStep, every loop after that adds LateStep:
+		/// with the defaults 0, +5%, +10%, +15%, then +25%, +35%, ... (Hardcore: steps of 7.5% and 15%).
+		/// The same number raises enemy health and the damage the player takes.
+		/// </summary>
+		public static float Bonus(int loop)
+		{
+			int steps = Mathf.Max(0, loop - 1);
+			int early = Mathf.Min(steps, Mathf.Max(0, Mod.EarlyLoops.Value));
+			float earlyStep = Mathf.Max(0f, (Hardcore ? Mod.HardcoreEarlyStep : Mod.EarlyStep).Value);
+			float lateStep = Mathf.Max(0f, (Hardcore ? Mod.HardcoreLateStep : Mod.LateStep).Value);
+			return early * earlyStep + (steps - early) * lateStep;
+		}
 
-		private static float DamagePerLoop => Hardcore ? Mod.HardcoreDamageTakenPerLoop.Value : Mod.DamageTakenPerLoop.Value;
+		public static float EnemyHealthScale => On ? 1f + Bonus(Loop) : 1f;
 
-		public static float EnemyHealthScale => On ? 1f + Mathf.Max(0f, HealthPerLoop) * (Loop - 1) : 1f;
+		public static float DamageScale => On ? 1f + Bonus(Loop) : 1f;
 
-		public static float DamageScale => On ? 1f + Mathf.Max(0f, DamagePerLoop) * (Loop - 1) : 1f;
+		/// <summary>Enemy drivers get the loop's extra stat points after loop 5, 10, 15, ... (every UpgradeEveryLoops).</summary>
+		public static bool PointsAfter(int finishedLoop)
+		{
+			int every = Mathf.Max(1, Mod.UpgradeEveryLoops.Value);
+			return finishedLoop > 0 && finishedLoop % every == 0;
+		}
+
+		/// <summary>How many times the drivers have had loop points by the time `loop` is being played.</summary>
+		private static int PointsGiven(int loop) => Mathf.Max(0, loop - 1) / Mathf.Max(1, Mod.UpgradeEveryLoops.Value);
 
 		public static void Begin()
 		{
@@ -102,7 +123,11 @@ namespace Endless
 			int start = map.columns[0][0];
 
 			int loop = Loop + 1;
-			UpgradeForLoop();
+			bool points = PointsAfter(Loop);
+			if (points)
+			{
+				UpgradeForLoop();
+			}
 
 			setMap(map);
 			setCurrent(start);
@@ -129,7 +154,8 @@ namespace Endless
 			Overlay.LoopStarted();
 			// FinishRace saves the run (Notify) right after this returns.
 			Mod.Log.LogInfo($"Finale cleared: loop {loop} begins. {cleared} node(s) cleared on the last map, lives {RunState.Lives}, " +
-				$"enemy health x{EnemyHealthScale:0.00}, damage taken x{DamageScale:0.00}.");
+				$"enemy health x{EnemyHealthScale:0.000}, damage taken x{DamageScale:0.000}" +
+				(points ? ", drivers got their loop points." : "."));
 		}
 
 		/// <summary>
@@ -144,13 +170,14 @@ namespace Endless
 			{
 				UpgradeForColumn(config);
 			}
-			for (int i = 1; i < Loop; i++)
+			int given = PointsGiven(Loop);
+			for (int i = 0; i < given; i++)
 			{
 				UpgradeForLoop();
 			}
 			if (carried > 0 || Loop > 1)
 			{
-				Mod.Log.LogInfo($"Restored endless run: loop {Loop}, {carried} earlier node(s) re-applied to the drivers.");
+				Mod.Log.LogInfo($"Restored endless run: loop {Loop}, {carried} earlier node(s) and {given} loop point grant(s) re-applied to the drivers.");
 			}
 		}
 

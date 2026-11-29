@@ -14,15 +14,17 @@ namespace Endless
 		internal static ConfigEntry<bool> Enabled;
 		internal static ConfigEntry<int> LoopUpgradeMin;
 		internal static ConfigEntry<int> LoopUpgradeMax;
-		internal static ConfigEntry<float> EnemyHealthPerLoop;
-		internal static ConfigEntry<float> DamageTakenPerLoop;
+		internal static ConfigEntry<int> UpgradeEveryLoops;
+		internal static ConfigEntry<int> EarlyLoops;
+		internal static ConfigEntry<float> EarlyStep;
+		internal static ConfigEntry<float> LateStep;
 		internal static ConfigEntry<int> LivesPerLoop;
 		internal static ConfigEntry<int> MoneyPerLoop;
 		internal static ConfigEntry<int> StartingMoney;
 		internal static ConfigEntry<int> HardcoreLoopUpgradeMin;
 		internal static ConfigEntry<int> HardcoreLoopUpgradeMax;
-		internal static ConfigEntry<float> HardcoreEnemyHealthPerLoop;
-		internal static ConfigEntry<float> HardcoreDamageTakenPerLoop;
+		internal static ConfigEntry<float> HardcoreEarlyStep;
+		internal static ConfigEntry<float> HardcoreLateStep;
 		internal static ConfigEntry<float> SwitchGap;
 		internal static ConfigEntry<float> ExtraWidth;
 		internal static ConfigEntry<float> OffsetX;
@@ -38,22 +40,26 @@ namespace Endless
 				"Money an endless run starts with. A loadout that gives more keeps its own amount.");
 
 			LoopUpgradeMin = ctx.Config.Bind("Difficulty", "LoopUpgradeMin", 2,
-				"Fewest extra stat points every enemy driver gets when a new loop starts (on top of the game's own levelling).");
+				"Fewest extra stat points every enemy driver gets every UpgradeEveryLoops loops (on top of the game's own levelling).");
 			LoopUpgradeMax = ctx.Config.Bind("Difficulty", "LoopUpgradeMax", 5,
-				"Most extra stat points every enemy driver gets when a new loop starts. Drivers top out at 44 points.");
-			EnemyHealthPerLoop = ctx.Config.Bind("Difficulty", "EnemyHealthPerLoop", 0.15f,
-				"Enemy health added per loop after the first. 0.15 = +15% on loop 2, +30% on loop 3, ...");
-			DamageTakenPerLoop = ctx.Config.Bind("Difficulty", "DamageTakenPerLoop", 0.15f,
-				"Extra damage you take from crashes, explosions and enemy guns per loop after the first. Item self-damage is not scaled.");
+				"Most extra stat points every enemy driver gets every UpgradeEveryLoops loops. Drivers top out at 44 points.");
+			UpgradeEveryLoops = ctx.Config.Bind("Difficulty", "UpgradeEveryLoops", 5,
+				"Enemy drivers get the extra stat points above only at the end of every this many loops (after loop 5, 10, 15, ...).");
+			EarlyLoops = ctx.Config.Bind("Difficulty", "EarlyLoops", 3,
+				"How many loops after the first raise enemy health and damage taken by EarlyStep. Later loops raise them by LateStep.");
+			EarlyStep = ctx.Config.Bind("Difficulty", "EarlyStep", 0.05f,
+				"Added to enemy health and to the damage you take on each of the early loops. 0.05 = +5%: loop 2 +5%, loop 3 +10%, loop 4 +15%.");
+			LateStep = ctx.Config.Bind("Difficulty", "LateStep", 0.10f,
+				"Added on every loop after the early ones. 0.10 = +10%: loop 5 +25%, loop 6 +35%, ... Loop 1 is never changed.");
 
 			HardcoreLoopUpgradeMin = ctx.Config.Bind("Hardcore", "LoopUpgradeMin", 3,
 				"As Difficulty.LoopUpgradeMin, for an endless run with HARDCORE on.");
 			HardcoreLoopUpgradeMax = ctx.Config.Bind("Hardcore", "LoopUpgradeMax", 7,
 				"As Difficulty.LoopUpgradeMax, for an endless run with HARDCORE on.");
-			HardcoreEnemyHealthPerLoop = ctx.Config.Bind("Hardcore", "EnemyHealthPerLoop", 0.2f,
-				"As Difficulty.EnemyHealthPerLoop, for an endless run with HARDCORE on.");
-			HardcoreDamageTakenPerLoop = ctx.Config.Bind("Hardcore", "DamageTakenPerLoop", 0.2f,
-				"As Difficulty.DamageTakenPerLoop, for an endless run with HARDCORE on.");
+			HardcoreEarlyStep = ctx.Config.Bind("Hardcore", "EarlyStep", 0.075f,
+				"As Difficulty.EarlyStep, for an endless run with HARDCORE on. 0.075 = +7.5% per early loop.");
+			HardcoreLateStep = ctx.Config.Bind("Hardcore", "LateStep", 0.15f,
+				"As Difficulty.LateStep, for an endless run with HARDCORE on. 0.15 = +15% per later loop.");
 
 			LivesPerLoop = ctx.Config.Bind("Rewards", "LivesPerLoop", 0,
 				"Lives given for clearing a loop's finale.");

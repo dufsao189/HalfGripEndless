@@ -159,8 +159,8 @@ namespace Endless
 		{
 			int loop = EndlessRun.Loop;
 			string s;
-			if (newLoopNote) s = "New map, tougher drivers";
-			else if (loop > 1) s = $"Enemy HP +{(EndlessRun.EnemyHealthScale - 1f) * 100f:0}%  ·  Dmg taken +{(EndlessRun.DamageScale - 1f) * 100f:0}%";
+			if (newLoopNote) s = "New map, tougher enemies";
+			else if (loop > 1) s = $"Enemy HP +{(EndlessRun.EnemyHealthScale - 1f) * 100f:0.#}%  ·  Dmg taken +{(EndlessRun.DamageScale - 1f) * 100f:0.#}%";
 			else s = "Beat the finale for loop 2";
 			if (EndlessRun.Best > loop) s += "  ·  Best " + EndlessRun.Best;
 			if (EndlessRun.Hardcore) s = "Hardcore  ·  " + s;

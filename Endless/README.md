@@ -6,13 +6,14 @@ Beat the finale and the run keeps going. A fresh map is dealt and you carry on w
 
 On the New Run screen there's a **CLASSIC / ENDLESS** switch under the game's NORMAL / HARDCORE one. The game remembers your choice. Endless runs start with **$40**, or with the loadout's own money if that's higher.
 
-HARDCORE works with Endless too. On top of the game's own hardcore rules, each loop's bonuses for enemies are bigger (see the Hardcore settings below).
+HARDCORE works with Endless too. On top of the game's own hardcore rules, the loop bonuses for enemies are 1.5× as big (see the Hardcore settings below).
 
 ## Each new loop
 
 - The new map starts at its first race, like a new run.
-- Enemy drivers keep the levels they have earned, plus 2–5 extra stat points each. They top out at 44 points ("FULLY KITTED").
-- Past loop 1, enemies get +15% health per loop and you take +15% damage per loop. This covers crashes, explosions and enemy guns, not damage your own items do to you.
+- Enemy drivers keep the levels they have earned and keep levelling as the game normally does. **Every 5 loops** (after loop 5, 10, 15, …) they also get 2–5 extra stat points each. They top out at 44 points ("FULLY KITTED").
+- **Enemy health and the damage you take** go up together. Loop 1 is normal, then each loop adds +5% for the first three (loop 2 +5%, loop 3 +10%, loop 4 +15%), then +10% (loop 5 +25%, loop 6 +35%, …). Hardcore: +7.5% steps, then +15%. Damage covers crashes, explosions and enemy guns, not damage your own items do to you.
+- The full tables are in [docs/DIFFICULTY.md](../docs/DIFFICULTY.md).
 - The run map shows a copy of the objective box at the same height as the real one, just left of the START panel. It takes turns showing the loop and the race you're on, then the current modifiers and your best loop. Every race from loop 2 on calls out the loop number.
 
 ## Settings
@@ -23,12 +24,14 @@ HARDCORE works with Endless too. On top of the game's own hardcore rules, each l
 |---|---|---|
 | General.Enabled | false | New runs are endless. The New Run switch sets this. A run in progress keeps the mode it started with, and a run saved before the mod was installed stays classic. |
 | General.StartingMoney | 40 | Money an endless run starts with (a richer loadout keeps its own) |
-| Difficulty.LoopUpgradeMin / Max | 2 / 5 | Extra enemy stat points per new loop |
-| Difficulty.EnemyHealthPerLoop | 0.15 | +15% enemy health per loop after the first |
-| Difficulty.DamageTakenPerLoop | 0.15 | +15% damage taken per loop after the first |
-| Hardcore.LoopUpgradeMin / Max | 3 / 7 | Extra enemy stat points per new loop, hardcore |
-| Hardcore.EnemyHealthPerLoop | 0.2 | +20% enemy health per loop, hardcore |
-| Hardcore.DamageTakenPerLoop | 0.2 | +20% damage taken per loop, hardcore |
+| Difficulty.UpgradeEveryLoops | 5 | Enemy drivers get extra stat points after every this many loops |
+| Difficulty.LoopUpgradeMin / Max | 2 / 5 | How many extra stat points each driver gets then |
+| Difficulty.EarlyLoops | 3 | How many loops after loop 1 use the early step |
+| Difficulty.EarlyStep | 0.05 | Enemy health and damage taken added per early loop (+5%) |
+| Difficulty.LateStep | 0.10 | Added per loop after that (+10%) |
+| Hardcore.LoopUpgradeMin / Max | 3 / 7 | Extra stat points every 5 loops, hardcore |
+| Hardcore.EarlyStep | 0.075 | Early step, hardcore (+7.5%) |
+| Hardcore.LateStep | 0.15 | Late step, hardcore (+15%) |
 | Rewards.LivesPerLoop | 0 | Lives for clearing a finale |
 | Rewards.MoneyPerLoop | 0 | Money for clearing a finale |
 | Display.SwitchGap | 12 | Space between the two New Run switches |
@@ -44,4 +47,4 @@ HARDCORE works with Endless too. On top of the game's own hardcore rules, each l
 
 ## Testing quickly
 
-Open the dev console, type `stage 7`, then `winnode`. You should land on loop 2's map. `stage` starts a **new** run, so it replaces any run you have saved.
+With cheats on, press **Shift+Y** on the map (or type `winnode` in the console) to clear each node of your current run, up to and including the finale. You land on loop 2's map with your items, money and lives. Avoid `stage N` for this: it throws your run away for a brand-new one on the Default loadout, which has no items.
