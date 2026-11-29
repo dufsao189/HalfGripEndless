@@ -59,5 +59,6 @@ The game re-levels drivers only from the races cleared on the current map. `Endl
 | Health / damage per loop | +15% every loop (Hardcore +20%) | +5% for 3 loops, then +10% (Hardcore +7.5%, then +15%) |
 | Loop 5 | +60% | +25% |
 | Loop 10 | +135% | +75% |
+| Hardcore starting money | $40 boost | the loadout's own (`Hardcore.StartingMoney`, 0) |
 
 The old settings `EnemyHealthPerLoop` and `DamageTakenPerLoop` no longer do anything. They may stay in an existing `.cfg` file, but the mod ignores them. A run already in progress uses the new curve from the next time the game starts. On that reload its drivers are re-levelled with the new 5-loop timing, so a run on loop 2 or later loses the loop points it already had and gets a little easier.
